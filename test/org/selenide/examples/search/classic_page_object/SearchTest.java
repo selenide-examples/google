@@ -1,4 +1,4 @@
-package org.selenide.examples.google.classic_page_object;
+package org.selenide.examples.search.classic_page_object;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,7 +15,7 @@ import org.openqa.selenium.support.PageFactory;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class GoogleTest {
+public class SearchTest {
   private WebDriver driver;
 
   @BeforeEach
@@ -43,12 +43,11 @@ public class GoogleTest {
 
   @Test
   public void userCanSearch() {
-    driver.get("https://www.duckduckgo.com");
-    GooglePage page = PageFactory.initElements(driver, GooglePage.class);
+    driver.get(SearchTest.class.getResource("/search.html").toString());
+    SearchPage page = PageFactory.initElements(driver, SearchPage.class);
     SearchResultsPage results = page.searchFor("Selenide java");
-    assertThat(results.getResults().get(0).getText())
-            .isNotNull()
-            .contains("Selenide: concise UI tests in Java");
+    assertThat(results.getResults().getFirst().getText())
+        .contains("Selenide", "concise Java library for stable UI tests");
   }
 
   private static ChromeOptions chromeOptions() {

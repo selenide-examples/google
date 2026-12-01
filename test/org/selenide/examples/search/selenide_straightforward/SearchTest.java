@@ -1,4 +1,4 @@
-package org.selenide.examples.google.selenide_straightforward;
+package org.selenide.examples.search.selenide_straightforward;
 
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
@@ -10,14 +10,15 @@ import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 import static com.codeborne.selenide.Selenide.open;
 
-public class GoogleTest {
+public class SearchTest {
   @Test
-  public void search_selenide_in_google() {
-    open("https://duckduckgo.com");
+  public void search_selenide() {
+    open(SearchTest.class.getResource("/search.html"));
     $(By.name("q")).val("selenide java").pressEnter();
     $$("[data-testid=\"result\"]").shouldHave(sizeGreaterThan(1));
     $("[data-testid=\"result\"]").shouldBe(visible).shouldHave(
-        text("Selenide: concise UI tests in Java"),
+        text("Selenide"),
+        text("concise Java library for stable UI tests"),
         text("selenide.org"));
   }
 }

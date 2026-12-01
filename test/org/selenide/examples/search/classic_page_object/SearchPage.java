@@ -1,4 +1,4 @@
-package org.selenide.examples.google.classic_page_object;
+package org.selenide.examples.search.classic_page_object;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -12,11 +12,11 @@ import java.time.Duration;
 import static org.openqa.selenium.support.ui.ExpectedConditions.visibilityOf;
 import static org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated;
 
-public class GooglePage {
+public class SearchPage {
   private WebElement q;
   private final WebDriver webdriver;
 
-  public GooglePage(WebDriver webdriver) {
+  public SearchPage(WebDriver webdriver) {
     this.webdriver = webdriver;
   }
 

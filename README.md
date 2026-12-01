@@ -1,7 +1,10 @@
-Selenide examples: Google search
-================================
+Selenide examples: search
+==========================
 
-This is a sample project demonstrating how to test Google search UI with Selenide (Selenium webdriver).
+This is a sample project demonstrating how to test a search UI with Selenide (Selenium webdriver).
+
+The tests run against a local search page (`test/search.html`), because public search engines
+(Google, DuckDuckGo, Bing) block automated browsers with CAPTCHAs.
 
 **You can checkout and run it locally with a few minutes.**
 

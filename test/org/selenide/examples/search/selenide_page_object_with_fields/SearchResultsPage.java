@@ -1,4 +1,4 @@
-package org.selenide.examples.google.selenide_page_object_with_fields;
+package org.selenide.examples.search.selenide_page_object_with_fields;
 
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;

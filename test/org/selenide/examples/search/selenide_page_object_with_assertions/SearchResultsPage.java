@@ -1,4 +1,4 @@
-package org.selenide.examples.google.selenide_page_object_with_assertions;
+package org.selenide.examples.search.selenide_page_object_with_assertions;
 
 import com.codeborne.selenide.*;
 

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; }
+    input[name=q] { width: 30em; padding: .4em; }
+    article { margin: 1.2em 0; max-width: 40em; }
+    article a { font-size: 1.1em; }
+    article .url { color: #2a7a2a; font-size: .9em; }
+  </style>
+</head>
+<body>
+<!--
+  A tiny local search engine used by the example tests.
+  Public search engines (Google, DuckDuckGo, Bing) block automated browsers with CAPTCHAs,
+  so the tests search here instead.
+-->
+<form action="search.html" method="get">
+  <input type="text" name="q" autofocus>
+  <button type="submit">Search</button>
+</form>
+
+<section id="results"></section>
+
+<script>
+  const pages = [
+    {
+      title: 'Selenide',
+      url: 'https://selenide.org',
+      snippet: 'Selenide is a concise Java library for stable UI tests on top of Selenium WebDriver. ' +
+        'Automatic waiting, readable assertions, self-explaining failures.'
+    },
+    {
+      title: 'selenide/selenide: Concise UI tests in Java',
+      url: 'https://github.com/selenide/selenide',
+      snippet: 'Selenide is a framework for writing easy-to-read and easy-to-maintain automated tests in Java.'
+    },
+    {
+      title: 'Selenium WebDriver',
+      url: 'https://www.selenium.dev',
+      snippet: 'Selenium automates browsers. Bindings for Java, Python, C#, Ruby and JavaScript.'
+    },
+    {
+      title: 'JUnit',
+      url: 'https://junit.org',
+      snippet: 'JUnit is the programmer-friendly testing framework for Java and the JVM.'
+    },
+    {
+      title: 'AssertJ',
+      url: 'https://assertj.github.io/doc/',
+      snippet: 'AssertJ provides a rich set of fluent assertions for Java tests.'
+    }
+  ];
+
+  const query = (new URLSearchParams(location.search).get('q') || '').trim();
+  document.querySelector('input[name=q]').value = query;
+
+  const words = query.toLowerCase().split(/\s+/).filter(w => w.length > 0);
+  const found = pages
+    .map(page => {
+      const text = (page.title + ' ' + page.url + ' ' + page.snippet).toLowerCase();
+      return {page, score: words.filter(w => text.includes(w)).length};
+    })
+    .filter(r => r.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  // Simulate a server round-trip, so that tests need to wait for the results
+  setTimeout(() => {
+    const container = document.getElementById('results');
+    found.forEach((r, i) => {
+      const article = document.createElement('article');
+      article.id = 'r1-' + i;
+      article.dataset.testid = 'result';
+
+      const link = document.createElement('a');
+      link.href = r.page.url;
+      link.textContent = r.page.title;
+
+      const url = document.createElement('div');
+      url.className = 'url';
+      url.textContent = r.page.url;
+
+      const snippet = document.createElement('p');
+      snippet.textContent = r.page.snippet;
+
+      article.append(link, url, snippet);
+      container.append(article);
+    });
+  }, 300);
+</script>
+</body>
+</html>
